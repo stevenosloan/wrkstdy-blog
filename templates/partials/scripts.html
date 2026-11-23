@@ -7,3 +7,7 @@
 {{ $js := .Site.Asset "js/mermaid.js" -}}
 <script type="module" src="{{ $js.URL }}" integrity="{{ $js.Integrity }}"></script>
 {{ end -}}
+{{ if .Page.HasMosaic -}}
+{{ $js := .Site.Asset "js/lightbox.js" -}}
+<script type="module" src="{{ $js.URL }}" integrity="{{ $js.Integrity }}"></script>
+{{ end -}}

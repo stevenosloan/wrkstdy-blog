@@ -27,6 +27,7 @@ type Page struct {
 	Content    template.HTML
 	HasCode    bool // loads MicroLighter
 	HasMermaid bool // loads mermaid.js
+	HasMosaic  bool // loads lightbox.js
 }
 
 // Kind is what the page is, for a badge in a list of posts from several
@@ -244,5 +245,6 @@ func (b *builder) loadPage(path, name, bundle string, urlFor func(slug string) s
 		Content:     template.HTML(html),
 		HasCode:     strings.Contains(html, `<pre><code class="language-`),
 		HasMermaid:  strings.Contains(html, `<pre class="mermaid">`),
+		HasMosaic:   strings.Contains(html, `<figure class="mosaic">`),
 	}, nil
 }

@@ -8,6 +8,13 @@
 html { -webkit-text-size-adjust: 100%; }
 body {
   --gutters: clamp(1rem, 5vw, 3rem);
+  /* --col is the text column's width. --wide is the standard width for things
+     that break out of it, like mosaics: up to --measure-wide, never narrower
+     than the column, and 1rem in from the screen's edges on a narrow screen.
+     To use it, set width: var(--wide) and center it on the column with
+     margin-inline: calc((100% - var(--wide)) / 2). */
+  --col: min(var(--measure), 100vw - 2 * var(--gutters));
+  --wide: max(var(--col), min(var(--measure-wide), 100vw - 2rem));
   margin: 0 auto;
   max-width: calc(var(--measure) + var(--gutters) * 2);
   padding: 0 1rem;

@@ -43,7 +43,7 @@ type figureExtension struct{}
 
 func (figureExtension) Extend(m goldmark.Markdown) {
 	m.Parser().AddOptions(parser.WithASTTransformers(util.Prioritized(figureTransformer{}, 100)))
-	m.Renderer().AddOptions(renderer.WithNodeRenderers(util.Prioritized(figureRenderer{}, 100)))
+	m.Renderer().AddOptions(renderer.WithNodeRenderers(util.Prioritized(figureRenderer{}, 100), util.Prioritized(mosaicRenderer{}, 100)))
 }
 
 var (
@@ -65,7 +65,12 @@ func (n *pictureNode) Dump(src []byte, level int) {
 	ast.DumpHelper(n, src, level, nil, nil)
 }
 
-type figureNode struct{ ast.BaseBlock }
+// figureNode is a captioned photo. wide is set for a landscape photo, which
+// spans wider than the text column.
+type figureNode struct {
+	ast.BaseBlock
+	wide bool
+}
 
 func (n *figureNode) Kind() ast.NodeKind { return kindFigure }
 func (n *figureNode) Dump(src []byte, level int) {
@@ -114,7 +119,9 @@ func (figureTransformer) Transform(doc *ast.Document, reader text.Reader, pc par
 		}
 	}
 	for _, p := range paragraphs {
-		toFigure(p, reader.Source())
+		if !toMosaic(p, reader.Source()) {
+			toFigure(p, reader.Source())
+		}
 	}
 }
 
@@ -168,6 +175,9 @@ func toFigure(p *ast.Paragraph, src []byte) {
 	}
 
 	fig := &figureNode{}
+	if im := imageIn(img); im != nil && imageRatio(im) > 1 {
+		fig.wide = true
+	}
 	p.Parent().ReplaceChild(p.Parent(), p, fig)
 	fig.AppendChild(fig, img)
 	if next == nil {
@@ -234,8 +244,10 @@ func (page *pageInfo) usePhoto(img *ast.Image, attrs imageAttrs) error {
 type figureRenderer struct{}
 
 func (r figureRenderer) RegisterFuncs(reg renderer.NodeRendererFuncRegisterer) {
-	reg.Register(kindFigure, func(w util.BufWriter, _ []byte, _ ast.Node, entering bool) (ast.WalkStatus, error) {
-		if entering {
+	reg.Register(kindFigure, func(w util.BufWriter, _ []byte, n ast.Node, entering bool) (ast.WalkStatus, error) {
+		if entering && n.(*figureNode).wide {
+			w.WriteString("<figure class=\"wide\">\n")
+		} else if entering {
 			w.WriteString("<figure>\n")
 		} else {
 			w.WriteString("\n</figure>\n")

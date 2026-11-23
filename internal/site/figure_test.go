@@ -113,7 +113,8 @@ func TestBundlePhotos(t *testing.T) {
 	}
 	html = photoHash.ReplaceAllString(html, ".")
 	for _, want := range []string{
-		"<figure>\n" + `<picture><source type="image/avif" srcset="/assets/photos/journal/lake-day/dock.640w.avif 640w, /assets/photos/journal/lake-day/dock.960w.avif 960w" sizes="` + photoSizesEager + `">`,
+		// A landscape photo spans wider than the text column.
+		"<figure class=\"wide\">\n" + `<picture><source type="image/avif" srcset="/assets/photos/journal/lake-day/dock.640w.avif 640w, /assets/photos/journal/lake-day/dock.960w.avif 960w" sizes="` + photoSizesEager + `">`,
 		`<source type="image/webp" srcset="/assets/photos/journal/lake-day/dock.640w.webp 640w, /assets/photos/journal/lake-day/dock.960w.webp 960w"`,
 		`src="/assets/photos/journal/lake-day/dock.960w.jpg"`,
 		`srcset="/assets/photos/journal/lake-day/dock.640w.jpg 640w, /assets/photos/journal/lake-day/dock.960w.jpg 960w"`,
