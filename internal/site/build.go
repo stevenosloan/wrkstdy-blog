@@ -9,6 +9,7 @@ import (
 	"os"
 	"path/filepath"
 	"slices"
+	"sort"
 	"strings"
 	"time"
 
@@ -48,6 +49,20 @@ func (s *Site) Sections() []*Section {
 		list = append(list, s.sections[name])
 	}
 	return list
+}
+
+// Posts returns the pages of the named sections together, newest first. On the
+// same date, they keep the order the sections are named in. A name with no
+// section is skipped.
+func (s *Site) Posts(names ...string) []*Page {
+	var pages []*Page
+	for _, name := range names {
+		if sec := s.sections[name]; sec != nil {
+			pages = append(pages, sec.Pages...)
+		}
+	}
+	sort.SliceStable(pages, func(i, j int) bool { return pages[i].Date.After(pages[j].Date) })
+	return pages
 }
 
 // Asset returns the fingerprinted URL and integrity hash for a file in assets/.

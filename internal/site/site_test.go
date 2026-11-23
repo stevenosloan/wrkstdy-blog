@@ -6,6 +6,7 @@ import (
 	"encoding/xml"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -367,5 +368,23 @@ func TestBuildWritesSitemap(t *testing.T) {
 		if locs[skip] {
 			t.Errorf("sitemap shouldn't list %s", skip)
 		}
+	}
+}
+
+func TestSitePosts(t *testing.T) {
+	day := func(d int) time.Time { return time.Date(2026, 11, d, 0, 0, 0, 0, time.UTC) }
+	s := &Site{sections: map[string]*Section{
+		"blog":    {Pages: []*Page{{Title: "b2", Section: "blog", Date: day(20)}, {Title: "b1", Section: "blog", Date: day(1)}}},
+		"journal": {Pages: []*Page{{Title: "j1", Section: "journal", Date: day(20)}}},
+		"recipes": {Pages: []*Page{{Title: "r1", Section: "recipes", Date: day(10)}}},
+	}}
+	var got []string
+	for _, p := range s.Posts("blog", "journal", "recipes", "missing") {
+		got = append(got, p.Title+":"+p.Kind())
+	}
+	// Newest first; on the same day, in the order the sections are named.
+	want := []string{"b2:blog", "j1:journal", "r1:recipe", "b1:blog"}
+	if !slices.Equal(got, want) {
+		t.Errorf("Posts = %v, want %v", got, want)
 	}
 }

@@ -23,9 +23,19 @@ type Page struct {
 	Draft       bool
 
 	URL        string // site-relative, like "/blog/hello-world/"
+	Section    string // the content section it's in, like "journal"; "" for a top-level page
 	Content    template.HTML
 	HasCode    bool // loads MicroLighter
 	HasMermaid bool // loads mermaid.js
+}
+
+// Kind is what the page is, for a badge in a list of posts from several
+// sections: the section's name, made singular where it's a plural.
+func (p *Page) Kind() string {
+	if p.Section == "recipes" {
+		return "recipe"
+	}
+	return p.Section
 }
 
 // Section is a content directory with an _index.md, like content/blog/.
@@ -123,6 +133,7 @@ func (b *builder) loadContent(dir string) (*content, error) {
 		case section == "":
 			c.pages = append(c.pages, page)
 		default:
+			page.Section = section
 			s := c.section(section)
 			s.Pages = append(s.Pages, page)
 		}

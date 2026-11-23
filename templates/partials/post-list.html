@@ -1,7 +1,15 @@
+{{- /* A list of posts. Takes a dict: Pages, and Badges, true to tag each post
+       with its kind (blog, journal, recipe) when the list mixes sections. */ -}}
 <ul class="post-list">
-  {{- range . }}
+  {{- $badges := .Badges }}
+  {{- range .Pages }}
   <li>
-    <time datetime="{{ date .Date }}">{{ date .Date }}</time>
+    <span class="post-meta">
+      <time datetime="{{ date .Date }}">{{ date .Date }}</time>
+      {{- if $badges }}
+      <span class="badge badge-{{ .Kind }}">{{ .Kind }}</span>
+      {{- end }}
+    </span>
     <a href="{{ .URL }}">{{ .Title }}</a>
   </li>
   {{- end }}

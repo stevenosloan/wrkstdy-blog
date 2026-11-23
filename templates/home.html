@@ -17,10 +17,10 @@
 </section>
 {{ end }}
 
-{{ with .Site.Section "blog" }}
+{{ with .Site.Posts "blog" "journal" "recipes" }}
 <section>
   <h2>posts</h2>
-  {{ template "post-list.html" .Pages }}
+  {{ template "post-list.html" (dict "Pages" . "Badges" true) }}
 </section>
 {{ end }}
 {{ end }}
