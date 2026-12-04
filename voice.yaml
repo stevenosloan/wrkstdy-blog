@@ -29,22 +29,24 @@ types:
       - voice-core
       - punctuation
       - word-choice
+      - unslop
       - blog-post
     if_relevant:
       - photo-captions
-    budget: 1500 # words
+    budget: 1800 # words
 
   recipe:
     match: content/recipes/
     always:
       - voice-core
       - punctuation
+      - unslop
       - recipe-story
       - recipe-steps
     audience: home-cook
     if_relevant:
       - photo-captions
-    budget: 1200
+    budget: 1400
 
   # Not a folder: a job.
   description:
@@ -52,5 +54,6 @@ types:
     always:
       - voice-core
       - word-choice
+      - unslop
       - description
-    budget: 800
+    budget: 1150
