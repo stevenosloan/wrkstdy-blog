@@ -17,6 +17,8 @@ A relative path, like `dock.jpg`, points at a photo in the post's folder. Those 
 
 A landscape photo (wider than it's tall) spans `--wide`, wider than the text column, as `<figure class="wide">`, with its caption still lined up with the text. Square and portrait photos stay in the column.
 
+A photo under 1280px wide gets fewer sizes, and the build prints a warning, since it'll look soft on high-res screens. It still builds.
+
 Absolute paths (`/static/x.png`) and URLs are left as they are, with no resizing.
 
 ## Loading a photo straight away

@@ -262,8 +262,14 @@ func (r figureRenderer) RegisterFuncs(reg renderer.NodeRendererFuncRegisterer) {
 		w.WriteString("<picture>")
 		pic := n.(*pictureNode)
 		for _, s := range pic.sources {
+			// A photo with one size has no list to pick from, but a <source>
+			// still needs its file.
+			srcset := s.Srcset()
+			if srcset == "" {
+				srcset = s.Largest().URL
+			}
 			fmt.Fprintf(w, "<source type=\"%s\" srcset=\"%s\" sizes=\"%s\">",
-				s.Type, html.EscapeString(s.Srcset()), pic.sizes)
+				s.Type, html.EscapeString(srcset), pic.sizes)
 		}
 		return ast.WalkContinue, nil
 	})

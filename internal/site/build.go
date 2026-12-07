@@ -25,6 +25,10 @@ type Options struct {
 	// Bundler builds the CSS and JS. Leave it nil for a one-off production build;
 	// a dev server passes one it keeps, so rebuilds are incremental.
 	Bundler *Bundler
+
+	// Warn is told about things worth fixing that don't stop the build, like a
+	// photo too small to look sharp. Leave it nil to ignore them.
+	Warn func(msg string)
 }
 
 // Site is what templates see as .Site.
@@ -114,6 +118,7 @@ func Build(opts Options) (int, error) {
 	}
 
 	b := &builder{opts: opts, md: newMarkdown(), photos: newPhotos(filepath.Join(root, ".cache", "images"))}
+	b.photos.warn = opts.Warn
 	if err := b.loadTemplates(filepath.Join(root, "templates")); err != nil {
 		return 0, err
 	}

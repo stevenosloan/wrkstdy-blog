@@ -121,6 +121,7 @@ func (s photoSet) Srcset() string {
 type photos struct {
 	cacheDir string
 	copies   map[string]string // output path (site-relative URL) → file to copy there
+	warn     func(string)      // see Options.Warn; may be nil
 }
 
 const photosURL = "/assets/photos"
@@ -207,6 +208,12 @@ func (p *photos) add(src, dirURL string) (*photo, error) {
 		return nil, fmt.Errorf("cache for %s has no %s files; delete %s", filepath.Base(src), fallbackExt(src), dir)
 	}
 	ph.Fallback = *fallback
+
+	// The widest size is what 2x screens need for the full column, and what a
+	// mosaic's viewer shows full screen, so a photo narrower than that looks soft.
+	if want := photoWidths[len(photoWidths)-1]; p.warn != nil && ph.Fallback.Largest().Width < want {
+		p.warn(fmt.Sprintf("%s is %dpx wide, under the %dpx it needs to look sharp on high-res screens", src, ph.Fallback.Largest().Width, want))
+	}
 	return ph, nil
 }
 
