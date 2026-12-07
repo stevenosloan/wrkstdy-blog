@@ -2,7 +2,7 @@
 id: blog-post
 summary: "Shape of a blog post: open on a concrete moment, overview then detail, explain choices, close on the takeaway."
 depends_on: [voice-core, punctuation, word-choice]
-status: draft
+status: accepted
 ---
 
 # Blog posts

@@ -113,7 +113,8 @@ func TestBundlePhotos(t *testing.T) {
 	}
 	html = photoHash.ReplaceAllString(html, ".")
 	for _, want := range []string{
-		"<figure>\n" + `<picture><source type="image/avif" srcset="/assets/photos/journal/lake-day/dock.640w.avif 640w, /assets/photos/journal/lake-day/dock.960w.avif 960w" sizes="` + photoSizesEager + `">`,
+		// A landscape photo spans wider than the text column.
+		"<figure class=\"wide\">\n" + `<picture><source type="image/avif" srcset="/assets/photos/journal/lake-day/dock.640w.avif 640w, /assets/photos/journal/lake-day/dock.960w.avif 960w" sizes="` + photoSizesEager + `">`,
 		`<source type="image/webp" srcset="/assets/photos/journal/lake-day/dock.640w.webp 640w, /assets/photos/journal/lake-day/dock.960w.webp 960w"`,
 		`src="/assets/photos/journal/lake-day/dock.960w.jpg"`,
 		`srcset="/assets/photos/journal/lake-day/dock.640w.jpg 640w, /assets/photos/journal/lake-day/dock.960w.jpg 960w"`,
@@ -244,5 +245,29 @@ func TestPrunePhotoCache(t *testing.T) {
 	}
 	if err := newPhotos(filepath.Join(cache, "missing")).prune(now); err != nil {
 		t.Errorf("pruning a cache that doesn't exist yet: %v", err)
+	}
+}
+
+func TestSmallPhotos(t *testing.T) {
+	dir := t.TempDir()
+	writeJPEG(t, filepath.Join(dir, "small.jpg"), 500, 400)
+	writeJPEG(t, filepath.Join(dir, "big.jpg"), 1400, 400)
+	var warnings []string
+	b := &builder{md: newMarkdown(), photos: newPhotos(t.TempDir())}
+	b.photos.warn = func(msg string) { warnings = append(warnings, msg) }
+	page := &pageInfo{URL: "/journal/lake-day/", Bundle: dir, photos: b.photos}
+	got, err := b.renderMarkdown([]byte("![Small](small.jpg)\n\n![Big](big.jpg)"), page)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(warnings) != 1 || !strings.Contains(warnings[0], "small.jpg is 500px wide") {
+		t.Errorf("warnings = %q, want one for small.jpg", warnings)
+	}
+	// One size means no srcset list, but each <source> still needs its file.
+	if strings.Contains(got, `srcset=""`) {
+		t.Errorf("empty srcset in\n%s", got)
+	}
+	if !regexp.MustCompile(`<source type="image/avif" srcset="/assets/photos/journal/lake-day/small\.500w\.\w+\.avif"`).MatchString(got) {
+		t.Errorf("no single-file avif <source> for small.jpg in\n%s", got)
 	}
 }

@@ -162,6 +162,7 @@ func prompt(in *bufio.Reader, label string) (string, error) {
 
 func build(opts site.Options) error {
 	start := time.Now()
+	opts.Warn = func(msg string) { fmt.Printf("warning: %s\n", msg) }
 	n, err := site.Build(opts)
 	if err != nil {
 		return err

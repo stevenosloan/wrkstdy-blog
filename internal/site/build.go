@@ -9,6 +9,7 @@ import (
 	"os"
 	"path/filepath"
 	"slices"
+	"sort"
 	"strings"
 	"time"
 
@@ -24,6 +25,10 @@ type Options struct {
 	// Bundler builds the CSS and JS. Leave it nil for a one-off production build;
 	// a dev server passes one it keeps, so rebuilds are incremental.
 	Bundler *Bundler
+
+	// Warn is told about things worth fixing that don't stop the build, like a
+	// photo too small to look sharp. Leave it nil to ignore them.
+	Warn func(msg string)
 }
 
 // Site is what templates see as .Site.
@@ -48,6 +53,20 @@ func (s *Site) Sections() []*Section {
 		list = append(list, s.sections[name])
 	}
 	return list
+}
+
+// Posts returns the pages of the named sections together, newest first. On the
+// same date, they keep the order the sections are named in. A name with no
+// section is skipped.
+func (s *Site) Posts(names ...string) []*Page {
+	var pages []*Page
+	for _, name := range names {
+		if sec := s.sections[name]; sec != nil {
+			pages = append(pages, sec.Pages...)
+		}
+	}
+	sort.SliceStable(pages, func(i, j int) bool { return pages[i].Date.After(pages[j].Date) })
+	return pages
 }
 
 // Asset returns the fingerprinted URL and integrity hash for a file in assets/.
@@ -99,6 +118,7 @@ func Build(opts Options) (int, error) {
 	}
 
 	b := &builder{opts: opts, md: newMarkdown(), photos: newPhotos(filepath.Join(root, ".cache", "images"))}
+	b.photos.warn = opts.Warn
 	if err := b.loadTemplates(filepath.Join(root, "templates")); err != nil {
 		return 0, err
 	}

@@ -44,4 +44,5 @@
   --sans: "Fira Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "Fira Code", ui-monospace, "SF Mono", Menlo, monospace;
   --measure: 38rem;
+  --measure-wide: 50rem;
 }

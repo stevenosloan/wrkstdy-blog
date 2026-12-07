@@ -1,7 +1,7 @@
 ---
 id: voice-core
 summary: "Who's talking and how. First person, plain, specific, and honest about the why."
-status: draft
+status: accepted
 ---
 
 # Voice core

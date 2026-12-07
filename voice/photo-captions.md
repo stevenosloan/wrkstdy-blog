@@ -18,3 +18,9 @@ Why: they serve different readers. Repeating the alt text as a caption wastes bo
 One line, sentence case, ending with a period.
 
 Why: matches the existing posts, and keeps captions from turning into paragraphs.
+
+### A mosaic gets one caption
+
+A run of photos shown together gets a single caption under the last one, for the set ("The pair, out in the prairie on my first evening.").
+
+Why: without one, a mosaic is a pile of photos with no reason to be together.

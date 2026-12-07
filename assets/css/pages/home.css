@@ -6,8 +6,16 @@
 .link-list .muted { display: block; }
 
 .post-list li { display: flex; gap: 1rem; margin-bottom: 0.45rem; }
-.post-list time { flex: none; --font-family: var(--mono); font-size: var(--font-size-sub-1); color: var(--muted); padding-top: 0.1em; }
+.post-meta { flex: none; display: flex; align-items: baseline; gap: 0.6rem; --font-family: var(--mono); font-size: var(--font-size-sub-1); padding-top: 0.1em; }
+.post-list time { color: var(--muted); }
+
+/* a post's kind, on lists that mix sections (the homepage). A fixed width keeps
+   the titles lined up. */
+.badge { display: inline-block; min-width: 4.5rem; padding: 0 0.4rem; border: 1px solid currentColor; border-radius: 999px; text-align: center; font-size: 0.85em; line-height: 1.5; }
+.badge-blog    { color: var(--info); }
+.badge-journal { color: var(--accent); }
+.badge-recipe  { color: var(--accent-2); }
 
 @media (max-width: 480px) {
-  .post-list li { flex-direction: column; gap: 0; margin-bottom: 0.9rem; }
+  .post-list li { flex-direction: column; gap: 0.15rem; margin-bottom: 0.9rem; }
 }
