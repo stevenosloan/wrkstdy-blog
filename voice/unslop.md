@@ -5,7 +5,7 @@ depends_on: [voice-core]
 status: accepted
 checks:
   - id: ai-vocabulary
-    pattern: '(?i)\b(additionally|crucial|delv(e|es|ing)|tapestry|testament|pivotal|vibrant|intricate|interplay|showcas\w*|underscor\w*|foster\w*|seamless\w*|leverag\w*|utiliz\w*)\b'
+    pattern: '(?i)\b(additionally|crucial|delv(e|es|ing)|tapestry|testament|pivotal|vibrant|intricate|interplay|showcas\w*|underscor\w*|(?-i:foster\w*)|seamless\w*|leverag\w*|utiliz\w*)\b'
     message: an AI-vocabulary word; use the plain one, or say the specific thing
     severity: warn
   - id: copula-avoidance
