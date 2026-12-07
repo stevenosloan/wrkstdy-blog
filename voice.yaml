@@ -18,6 +18,11 @@ personas:
       Someone about to cook, maybe with the page open on the counter. Comfortable
       in a kitchen, not a chef. Wants a little story, then exact amounts and
       steps they can follow with wet hands.
+  trip-reader:
+    description: >
+      Someone who found the entry looking up the place or a bird, or who
+      follows along. Wants to know what it was like and what they might see
+      there. Looks at the photos first.
 
 role: me
 audience: curious-dev
@@ -47,6 +52,18 @@ types:
     if_relevant:
       - photo-captions
     budget: 1400
+
+  journal:
+    match: content/journal/
+    always:
+      - voice-core
+      - punctuation
+      - word-choice
+      - unslop
+      - photo-captions
+      - journal
+    audience: trip-reader
+    budget: 1900
 
   # Not a folder: a job.
   description:
