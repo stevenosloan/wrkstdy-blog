@@ -17,6 +17,8 @@ go tool mage test                                 # go vet + tests
 go tool mage build -drafts -out=<scratchpad>/build   # never into public/: the developer's server uses it
 ```
 
+Test a guard against deleting or overwriting files (an output folder check, a no-overwrite rule) in a unit test or a scratch copy, never by pointing it at the real repo's folders.
+
 Read the build's warnings. A photo-size warning on a file the change added is a finding; one on an older post isn't, but mention it.
 
 ## 2. Writing
@@ -97,4 +99,4 @@ For changes to code (not writing-only or docs-only changes), run `/code-review` 
    - **Follow-ups:** things noticed but not done
 
    For a writing-only PR, Summary and Verification are enough, plus anything the developer needs to confirm (facts, TODOs, plugh warnings).
-5. Once the `deploy/netlify` check passes, give the developer its deploy preview link (`gh pr checks <n>` lists it, like `https://deploy-preview-21--wrkstdy-blog.netlify.app`), along with the PR link and a short summary. Don't merge: merging deploys, and that's the developer's call.
+5. Once the `deploy/netlify` check passes, give the developer its deploy preview link (`gh pr checks <n>` lists it; Netlify also comments it on the PR), along with the PR link and a short summary. Don't merge: merging deploys, and that's the developer's call.
