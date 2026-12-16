@@ -26,14 +26,15 @@ The goal is a plan the developer approved before any file is edited. Reading cod
 1. **Gather context.** Read [collaboration.md](collaboration.md), the [readme](../../readme.md), the [markdown docs](../README.md) if the change touches posts or their syntax, and the code itself.
 2. **Start the branch,** following the `new-branch` skill.
 3. **Restate the task** in a sentence or two.
-4. **Draft the plan** using the template below: which files change, what tests are added, and which docs need updating. When the plan carries over a constant or limit (an image width, a cache age, a quality setting), say why it has that value, so the developer can weigh it instead of having to ask.
-5. **Surface open questions and alternatives.** List anything you'd otherwise have to guess. Where there's a real choice of approach, give two or three options with their trade-offs, including the simplest, and say which you'd pick.
-6. **Flag changes that need extra care:**
+4. **Draft the plan** using the template below: which files change, what tests are added, and which docs need updating. Read the code in each file before listing it under Changes, so constraints it carries (a build wipes its output folder, a flag is hardcoded) show up now, not during Build. When the plan carries over a constant or limit (an image width, a cache age, a quality setting), say why it has that value, so the developer can weigh it instead of having to ask.
+5. **Check what's carried over.** When the change copies from another project (code, docs, skills, hooks), check each command, path, and behavior it relies on against this repo, and list what doesn't carry over. Copied code gets the same review as new code; it may have bugs its old home never hit.
+6. **Surface open questions and alternatives.** List anything you'd otherwise have to guess. Where there's a real choice of approach, give two or three options with their trade-offs, including the simplest, and say which you'd pick.
+7. **Flag changes that need extra care:**
    - a new dependency (Go module or npm package), service, or language
    - anything that changes published URLs, feeds, or the sitemap, since readers and feed readers already point at them
    - anything that changes how photos are processed or published (metadata stripping, the cache key in CI)
    - anything touching `netlify.toml`, secrets, or `.github/workflows`
-7. **Wait for the go-ahead.** Present the plan and stop, even for small changes. Answer questions and revise until the developer approves. If the plan changed during discussion, restate the final version so it's clear what was agreed.
+8. **Wait for the go-ahead.** Present the plan and stop, even for small changes. Answer questions and revise until the developer approves. If the plan changed during discussion, restate the final version so it's clear what was agreed.
 
 Plan template:
 
