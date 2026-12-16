@@ -1,5 +1,28 @@
 {
   "enabledPlugins": {
     "plugh@plugh": true
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/block-push-main.py\"",
+            "if": "Bash(*push*)",
+            "onFailure": "block",
+            "statusMessage": "Checking for pushes to main"
+          },
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/block-kill-by-name.py\"",
+            "if": "Bash(*kill*)",
+            "onFailure": "block",
+            "statusMessage": "Checking for kills by name"
+          }
+        ]
+      }
+    ]
   }
 }
