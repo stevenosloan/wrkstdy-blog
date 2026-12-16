@@ -137,4 +137,5 @@ Write the talk-through around it as normal markdown.
 | `netlify/plugins/photo-cache/` | Local Netlify plugin that keeps `.cache/images` between deploys |
 | `.github/workflows/test.yml` | Runs `mage test` and `mage build -drafts` on pushes to main and on pull requests, keeping `.cache/images` between runs |
 | `CLAUDE.md`, `docs/ai/` | How AI sessions work on the repo: standing context (`collaboration.md`) and the plan, build, verify playbook |
-| `.claude/` | Claude Code settings: the plugh plugin, skills (`new-branch`, `verify-change`, `retrospective`), and hooks that block pushes to `main` and kills by process name |
+| `.claude/` | Claude Code settings: the plugh plugin, skills (`new-branch`, `verify-change`, `retrospective`), and the hooks below |
+| `internal/hooks/`, `cmd/hook/` | Claude Code hooks that deny pushes to `main` and stopping processes by name, run as `go run ./cmd/hook push` or `kill`. Commands are parsed with [mvdan.cc/sh](https://github.com/mvdan/sh), so quoted text doesn't trip them and wrapped commands don't slip past; `mage test` runs their cases |

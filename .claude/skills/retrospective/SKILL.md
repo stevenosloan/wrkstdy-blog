@@ -5,7 +5,7 @@ description: Review how a session went and propose changes to the workflow (play
 
 # Retrospective
 
-A retrospective turns what happened in a session into changes to the workflow: [the playbook](../../../docs/ai/playbook.md), [collaboration.md](../../../docs/ai/collaboration.md), the skills in `.claude/skills/`, and the hooks in `.claude/hooks/`. It's for the workflow, not the site: what was learned about the code goes in its docs, and a writing preference goes in its `voice/` chunk.
+A retrospective turns what happened in a session into changes to the workflow: [the playbook](../../../docs/ai/playbook.md), [collaboration.md](../../../docs/ai/collaboration.md), the skills in `.claude/skills/`, and the hooks in `internal/hooks/` (wired up in `.claude/settings.json`). It's for the workflow, not the site: what was learned about the code goes in its docs, and a writing preference goes in its `voice/` chunk.
 
 Run it when the developer asks. When a long session wraps up, offer it in one line; don't run it unasked.
 
