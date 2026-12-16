@@ -388,3 +388,17 @@ func TestSitePosts(t *testing.T) {
 		t.Errorf("Posts = %v, want %v", got, want)
 	}
 }
+
+func TestCheckOutRefusesSourceFolders(t *testing.T) {
+	root := t.TempDir()
+	for _, out := range []string{root, filepath.Dir(root), filepath.Join(root, "content"), filepath.Join(root, "public", "x")} {
+		if err := checkOut(root, out); err == nil {
+			t.Errorf("checkOut(%q) = nil, want an error", out)
+		}
+	}
+	for _, out := range []string{filepath.Join(root, "public"), t.TempDir()} {
+		if err := checkOut(root, out); err != nil {
+			t.Errorf("checkOut(%q) = %v, want nil", out, err)
+		}
+	}
+}
