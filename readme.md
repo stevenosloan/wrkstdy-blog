@@ -12,9 +12,11 @@ npm install                        # mermaid and microlighter, which esbuild bun
 go tool mage                       # list tasks
 go tool mage serve                 # dev server on http://localhost:1313, rebuilds on save (JS and CSS unminified, with source maps)
 go tool mage serve -drafts         # include posts with draft: true
+go tool mage serve -addr=localhost:1314 -out=/tmp/site   # a second server, on its own port and folder (how AI sessions run one)
 go tool mage build                 # write the site to public/
 go tool mage build -production     # test first, then build (what Netlify runs on deploy)
 go tool mage build -drafts         # include posts with draft: true (what PR deploy previews run)
+go tool mage build -out=/tmp/site  # write somewhere other than public/, leaving a running server's files alone
 go tool mage test                  # go vet + tests
 go tool mage new                   # prompt for a section, title, and date, and start a draft post
 go tool mage new -section=journal  # skip the section prompt
@@ -134,3 +136,5 @@ Write the talk-through around it as normal markdown.
 | `netlify.toml` | Netlify build settings (`npm ci`, then the build), pinned Go version, plugins and cache headers |
 | `netlify/plugins/photo-cache/` | Local Netlify plugin that keeps `.cache/images` between deploys |
 | `.github/workflows/test.yml` | Runs `mage test` and `mage build -drafts` on pushes to main and on pull requests, keeping `.cache/images` between runs |
+| `CLAUDE.md`, `docs/ai/` | How AI sessions work on the repo: standing context (`collaboration.md`) and the plan, build, verify playbook |
+| `.claude/` | Claude Code settings: the plugh plugin, skills (`new-branch`, `verify-change`, `retrospective`), and hooks that block pushes to `main` and kills by process name |

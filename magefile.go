@@ -22,7 +22,8 @@ import (
 	"wrkstdy.com/site/internal/site"
 )
 
-const serveAddr = "localhost:1313"
+// defaultAddr is where Serve listens unless told otherwise.
+const defaultAddr = "localhost:1313"
 
 // watched are the folders whose changes trigger a rebuild in Serve.
 var watched = []string{"content", "templates", "static", "assets", "data"}
@@ -30,11 +31,22 @@ var watched = []string{"content", "templates", "static", "assets", "data"}
 // Serve runs the dev server on localhost:1313 and rebuilds on save.
 func Serve(
 	drafts *bool, // include posts with draft: true
+	addr *string, // listen here instead of localhost:1313, e.g. localhost:1314
+	out *string, // build into this folder instead of public/, so a second server doesn't overwrite the first's
 ) error {
+	serveAddr := defaultAddr
+	if addr != nil && *addr != "" {
+		serveAddr = *addr
+	}
+	outDir := "public"
+	if out != nil && *out != "" {
+		outDir = *out
+	}
+
 	// Dev mode: unminified JS and CSS with source maps and stable names, rebuilt incrementally.
-	bundler := site.NewBundler(".", "public", true)
+	bundler := site.NewBundler(".", outDir, true)
 	defer bundler.Close()
-	opts := site.Options{Root: ".", Out: "public", Drafts: drafts != nil && *drafts, BaseURL: "http://" + serveAddr + "/", Bundler: bundler}
+	opts := site.Options{Root: ".", Out: outDir, Drafts: drafts != nil && *drafts, BaseURL: "http://" + serveAddr + "/", Bundler: bundler}
 	if err := build(opts); err != nil {
 		return err
 	}
@@ -68,11 +80,15 @@ func Build(
 	production *bool, // run go vet and the tests first, and fail the build if they fail
 	baseURL *string, // override site.toml's baseURL, e.g. for deploy previews
 	drafts *bool, // include posts with draft: true, e.g. for deploy previews
+	out *string, // write here instead of public/, e.g. to check a build without touching a running server's files
 ) error {
 	if production != nil && *production {
 		mg.Deps(Test)
 	}
 	opts := site.Options{Root: ".", Out: "public", Drafts: drafts != nil && *drafts}
+	if out != nil && *out != "" {
+		opts.Out = *out
+	}
 	if baseURL != nil {
 		opts.BaseURL = *baseURL
 	}

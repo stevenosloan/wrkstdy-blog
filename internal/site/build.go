@@ -221,7 +221,9 @@ func (b *builder) renderPage(kind string, v view) error {
 	return f.Close()
 }
 
-// checkOut refuses output folders that would wipe the project when cleaned.
+// checkOut refuses output folders that would wipe source when cleaned: the
+// project folder, one of its parents, or any folder inside it but public/.
+// Builds that shouldn't touch public/ go to a folder outside the project.
 func checkOut(root, out string) error {
 	absRoot, err := filepath.Abs(root)
 	if err != nil {
@@ -231,9 +233,11 @@ func checkOut(root, out string) error {
 	if err != nil {
 		return err
 	}
-	rel, err := filepath.Rel(absOut, absRoot)
-	if err == nil && !strings.HasPrefix(rel, "..") {
+	if rel, err := filepath.Rel(absOut, absRoot); err == nil && !strings.HasPrefix(rel, "..") {
 		return errors.New("the output folder can't be the project folder or one of its parents")
+	}
+	if rel, err := filepath.Rel(absRoot, absOut); err == nil && !strings.HasPrefix(rel, "..") && rel != "public" {
+		return fmt.Errorf("the output folder %s is inside the project, where only public/ is allowed; use a folder outside it", out)
 	}
 	return nil
 }
