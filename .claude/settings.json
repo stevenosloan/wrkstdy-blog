@@ -9,14 +9,14 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/block-push-main.py\"",
+            "command": "go -C \"$CLAUDE_PROJECT_DIR\" run ./cmd/hook push",
             "if": "Bash(*push*)",
             "onFailure": "block",
             "statusMessage": "Checking for pushes to main"
           },
           {
             "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/block-kill-by-name.py\"",
+            "command": "go -C \"$CLAUDE_PROJECT_DIR\" run ./cmd/hook kill",
             "if": "Bash(*kill*)",
             "onFailure": "block",
             "statusMessage": "Checking for kills by name"

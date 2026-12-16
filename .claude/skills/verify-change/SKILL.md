@@ -52,7 +52,7 @@ ps -o ppid= -p <server pid>                       # its mage parent
 kill <server pid> <parent pid>
 ```
 
-A background-task "failed" notice after that is expected. **Never** use `pkill`, `killall`, or `kill` with a name or pattern; a hook (`.claude/hooks/block-kill-by-name.py`) refuses them.
+A background-task "failed" notice after that is expected. **Never** use `pkill`, `killall`, or `kill` with a name or pattern; a hook (`internal/hooks/kill.go`) refuses them.
 
 The developer looks at anything readers see before it merges: give them the deploy preview link once the PR exists (step 7), or the path to check on their own server. Their notes go back to Build.
 

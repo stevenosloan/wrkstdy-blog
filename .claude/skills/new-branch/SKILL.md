@@ -5,7 +5,7 @@ description: Start every change to this repo on a fresh branch off origin/main. 
 
 # Start changes on a new branch
 
-Merging to `main` deploys wrkstdy.com on Netlify, and pushes to `main` are blocked by `.claude/hooks/block-push-main.py`. Each change happens on its own branch and lands through a PR, which also gets a deploy preview.
+Merging to `main` deploys wrkstdy.com on Netlify, and pushes to `main` are blocked by a hook (`internal/hooks/push.go`). Each change happens on its own branch and lands through a PR, which also gets a deploy preview.
 
 ## Before making changes
 

@@ -72,6 +72,7 @@ While building, keep track of:
   | Netlify, caching, CI | the comments in `netlify.toml` or `test.yml`, and `readme.md` |
   | A writing preference the developer states | its chunk in `voice/`, then `go tool plugh kit` |
   | How AI work runs | this playbook, `collaboration.md`, or the skill in `.claude/skills/` |
+  | What a hook allows or denies | the doc comment on `Push` or `Kill` in `internal/hooks/`, and a test case for it |
 
 - **Consistency.** Match the surrounding code's naming, structure, and comment density. Don't add dependencies or features beyond the plan.
 - **Commit messages.** `content:` for commits that only touch writing (`content/`, `voice/`, `voice.yaml`, `data/`). Code and tooling use conventional types: `feat:`, `fix:`, `build:`, `refactor:`, `docs:`, `chore:`. If a commit mixes the two, split it.
